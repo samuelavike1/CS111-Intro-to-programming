@@ -1,0 +1,32 @@
+
+1. Time Log
+=================================
+            Time Spent
+   Date       (hours)   Description of Work
+----------  ----------  -------------------------
+2025-10-05      1.5     Reviewed assignment requirements and brainstormed ideas for project (decided on Currency Tracker).
+2025-10-06      2.0     Researched exchangerate.host API documentation; verified JSON format using timeframe endpoint.
+2025-10-07      1.0     Designed function layout: internet fetch, MySQL read/write, pandas processing, outputs.
+2025-10-08      1.5     Implemented internet.py and config.py; fetched live USD→GHS timeframe data successfully.
+2025-10-09      1.0     Wrote dbread.py with ensure_schema, upsert_rates, and read_rates functions; tested with Workbench.
+2025-10-10      1.5     Added processing.py (compute_rolling, compute_changes) and outputs.py (write_csv, charts).
+2025-10-11      1.0     Built and debugged main.py orchestration; added friendly error handling and CLI parameters.
+2025-10-12      1.0     Wrote pytest tests for internet (timeframe_payload_to_df) and processing (rolling, changes).
+2025-10-13      1.0     Ran full integration test; verified DB upsert, CSV and chart outputs; finalized README.md and report.
+Total Time = 12.5 hours
+=================================
+
+
+I am submitting:
+
+config.py, internet.py, dbread.py, processing.py, outputs.py, main.py
+
+test_internet.py, test_processing.py
+
+requirements.txt, schema.sql, README.md
+
+reports/fx_rates.csv, reports/timeseries.png, reports/rolling.png
+
+Please i have issues with my laptop while recording a the video, so i provided an readme file which has all the steps of running this project.
+
+This completed project-report.txt

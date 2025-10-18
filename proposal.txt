@@ -1,0 +1,46 @@
+1) Title
+Currency Tracker
+
+2) Problem
+Finance teams and students often need a quick view of recent exchange-rate trends (e.g., USD→GHS) without manually copying rates from websites into spreadsheets. This project retrieves daily FX rates from the internet, stores them in a MySQL database, processes them with pandas (including rolling averages), and produces charts for easy visualization.
+
+3) What I will learn
+- Using the requests module to consume a public REST API with timeouts and simple retry.
+- Connecting to MySQL with mysql-connector-python, creating a table if needed, and inserting/selecting rows.
+- Cleaning and transforming time-series data with pandas (rolling mean, percent change).
+- Generating publication-ready charts with matplotlib.
+- Writing pytest tests for core data functions.
+
+4) Python modules I will use
+Standard: pathlib, datetime, typing, json, argparse
+Third-party: requests, pandas, matplotlib, mysql-connector-python, pytest
+
+5) List of functions
+Config/constants:
+-  constants in config.py for DB connection, API URL, symbols, output folder
+
+Internet:
+- fetch_fx_timeseries(api_url: str, base: str, quote: str, date_from: str, date_to: str, timeout: int = 10, retries: int = 2)
+- fx_timeseries_payload_to_df(payload: dict, quote: str) 
+
+MySQL:
+- connect_mysql(host: str, port: int, user: str, password: str, db: str)
+- ensure_schema(conn) -> None
+- upsert_rates(conn, rates_df: pd.DataFrame, base: str, quote: str)
+- read_rates(conn, base: str, quote: str, date_from: str, date_to: str)
+
+Processing:
+- compute_rolling(df: pd.DataFrame, window: int)
+- compute_changes(df: pd.DataFrame)
+
+Outputs:
+- write_csv(df: pd.DataFrame, path)
+- plot_timeseries(df: pd.DataFrame, out_path)
+- plot_rolling(df: pd.DataFrame, out_path)
+
+Orchestration:
+- main(argv: list[str] | None = None)
+
+6) Test functions (pytest)
+- test_fx_timeseries_payload_to_df_shapes_and_values()
+- test_compute_rolling_and_changes_on_small_series()

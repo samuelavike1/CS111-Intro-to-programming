@@ -1,0 +1,4 @@
+timestamp,length,has_lower,has_upper,has_digit,has_special,strength,entropy_bits
+2025-09-10T23:22:17,8,1,0,0,0,0,37.6
+2025-09-10T23:23:01,11,1,0,1,0,0,56.87
+2025-09-10T23:24:14,18,1,1,1,1,5,117.98
